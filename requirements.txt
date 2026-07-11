@@ -1,0 +1,2 @@
+# No external Python dependencies required for this simple server.
+# Add packages here if you install new libraries (example: flask==2.2.5)

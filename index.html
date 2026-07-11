@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SAI TECH SOLUTIONS - Launch your career with industry-ready skills. Courses in Python, Java, Data Science, DevOps, AWS Cloud, Power BI, SQL, and more.">
+  <title>SAI TECH SOLUTIONS | Launch Your Career with Industry Ready Skills</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar-header">
+    <div class="nav-container">
+      <a href="#" class="logo" id="nav-logo">
+        <span class="logo-accent">SAI</span> TECH SOLUTIONS
+      </a>
+      
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#home" class="nav-link active" data-page="home">Home</a>
+        <a href="#courses" class="nav-link" data-page="courses">Courses</a>
+        <a href="#about" class="nav-link" data-page="about">About</a>
+        <a href="#placements" class="nav-link" data-page="placements">Placements</a>
+        <a href="#contact" class="nav-link" data-page="contact">Contact</a>
+        <a href="#dashboard" class="nav-link hidden" data-page="dashboard" id="nav-dashboard">Dashboard</a>
+        <a href="#admin" class="nav-link hidden" data-page="admin" id="nav-admin">Admin</a>
+      </nav>
+
+      <!-- Auth Call-to-Actions -->
+      <div class="nav-auth">
+        <span class="nav-user hidden" id="nav-user-name"></span>
+        <button class="btn btn-secondary btn-login" id="nav-login" onclick="navigateTo('login')">Login</button>
+        <button class="btn btn-primary btn-register" id="nav-register" onclick="navigateTo('register')">Register</button>
+        <button class="btn btn-outline btn-sm hidden" id="nav-logout" onclick="logout()">Logout</button>
+        <!-- Mobile Menu Toggle Button -->
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Web Content Wrapper -->
+  <main class="content-wrapper">
+    
+    <!-- HOME PAGE -->
+    <section id="home-page" class="page-section active">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="hero-glow-1"></div>
+        <div class="hero-glow-2"></div>
+        <div class="hero-content">
+          <span class="hero-badge"><i class="fa-solid fa-graduation-cap"></i> Empowering Future Tech Leaders</span>
+          <h1 class="hero-heading">Launch Your Career with <br><span class="text-gradient">Industry Ready Skills</span></h1>
+          <p class="hero-subheading">Master in-demand tools and frameworks under expert mentorship. Accelerate your career growth with project-based learning and complete placement support.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" onclick="navigateTo('courses')">Explore Courses <i class="fa-solid fa-arrow-right"></i></button>
+            <button class="btn btn-outline btn-lg" onclick="navigateTo('login')">Login <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Section -->
+      <section class="featured-preview">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Why SAI TECH SOLUTIONS?</h2>
+          <p class="section-subtitle">We design our programs to take you from a complete beginner to a confident industry professional.</p>
+        </div>
+        
+        <div class="features-grid">
+          <div class="feature-card glass-card">
+            <div class="feature-icon-wrap">
+              <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+            <h3>Expert Instructors</h3>
+            <p>Learn directly from certified professionals with years of real-world industry experience.</p>
+          </div>
+          
+          <div class="feature-card glass-card">
+            <div class="feature-icon-wrap">
+              <i class="fa-solid fa-cubes"></i>
+            </div>
+            <h3>Hands-on Projects</h3>
+            <p>Build portfolio-ready projects that solve actual enterprise-level engineering challenges.</p>
+          </div>
+
+          <div class="feature-card glass-card">
+            <div class="feature-icon-wrap">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <h3>100% Career Support</h3>
+            <p>Resume optimization, placement preparation, mock interviews, and hiring drives.</p>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Stats Preview -->
+      <section class="stats-preview-bar">
+        <div class="stat-item">
+          <span class="stat-number">15K+</span>
+          <span class="stat-label">Students Trained</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">95%</span>
+          <span class="stat-label">Placement Rate</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">350+</span>
+          <span class="stat-label">Hiring Partners</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">12 LPA</span>
+          <span class="stat-label">Highest Package</span>
+        </div>
+      </section>
+    </section>
+
+    <!-- COURSES PAGE -->
+    <section id="courses-page" class="page-section">
+      <div class="section-title-wrap">
+        <h2 class="section-title">Our Professional <span class="text-gradient">Programs</span></h2>
+        <p class="section-subtitle">Choose from our top-rated, industry-validated curriculum and start your learning journey today.</p>
+      </div>
+
+      <!-- Courses Grid -->
+      <div class="courses-grid" id="courses-container">
+        
+        <!-- Course 1: Python Full Stack -->
+        <div class="course-card glass-card">
+          <div class="course-image-wrap">
+            <!-- Vector design for Python Full Stack -->
+            <svg class="course-svg" viewBox="0 0 400 220" width="100%" height="100%">
+              <defs>
+                <linearGradient id="grad-python" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#306998" />
+                  <stop offset="100%" stop-color="#ffd43b" />
+                </linearGradient>
+              </defs>
+              <rect width="100%" height="100%" fill="#0a0c16"/>
+              <circle cx="200" cy="110" r="70" fill="url(#grad-python)" opacity="0.15"/>
+              <g transform="translate(160, 50) scale(1.8)">
+                <path d="M18.8 0c-4 0-7.2.7-9.5 2.1-3 1.8-3.4 3.7-3.4 6.8v3.2h13.2v1.8H5.9c-3 0-5.9 1.7-6.7 4.7C-1.8 22 0 25.1 2.8 26.5c2 .9 4.3 1 6.5 1h2.5v-3.5c0-3 2.5-5.9 5.5-5.9h11.2c2.5 0 4.8-1.9 4.8-4.8V2.1c0-1.8-1.3-2.1-4.8-2.1H18.8zm-4.7 2.7c.8 0 1.4.6 1.4 1.4s-.6 1.4-1.4 1.4-1.4-.6-1.4-1.4.6-1.4 1.4-1.4z" fill="#306998"/>
+                <path d="M21.2 40c4 0 7.2-.7 9.5-2.1 3-1.8 3.4-3.7 3.4-6.8v-3.2H20.9v-1.8h13.2c3 0 5.9-1.7 6.7-4.7 1-3.4-1-6.5-3.8-7.9-2-.9-4.3-1-6.5-1h-2.5v3.5c0 3-2.5 5.9-5.5 5.9H11.3c-2.5 0-4.8 1.9-4.8 4.8v11.2c0 1.8 1.3 2.1 4.8 2.1h9.9zm4.7-2.7c-.8 0-1.4-.6-1.4-1.4s.6-1.4 1.4-1.4 1.4.6 1.4 1.4-.6 1.4-1.4 1.4z" fill="#FFE052"/>
+              </g>
+              <text x="200" y="195" font-family="'Outfit', sans-serif" font-weight="700" font-size="20" fill="#ffffff" text-anchor="middle">PYTHON FULL STACK</text>
+            </svg>
+            <span class="course-badge">Best Seller</span>
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Python Full Stack Developer</h3>
+            <p class="course-description">Master Python backend with Django, REST APIs, and modern frontend design using React. Build complete SaaS applications.</p>
+            <div class="course-meta">
+              <span class="course-duration"><i class="fa-regular fa-clock"></i> 24 Weeks</span>
+              <span class="course-rating"><i class="fa-solid fa-star"></i> 4.9 (1.2K)</span>
+            </div>
+            <div class="course-footer">
+              <span class="course-price">$399 <span class="price-original">$799</span></span>
+              <button class="btn btn-primary btn-sm btn-enroll" data-course="Python Full Stack">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 2: Java Full Stack -->
+        <div class="course-card glass-card">
+          <div class="course-image-wrap">
+            <svg class="course-svg" viewBox="0 0 400 220" width="100%" height="100%">
+              <defs>
+                <linearGradient id="grad-java" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f89820" />
+                  <stop offset="100%" stop-color="#5382a1" />
+                </linearGradient>
+              </defs>
+              <rect width="100%" height="100%" fill="#0a0c16"/>
+              <circle cx="200" cy="110" r="70" fill="url(#grad-java)" opacity="0.15"/>
+              <g transform="translate(170, 35) scale(0.15)" fill="#f89820">
+                <path d="M421.4 340.9c-29.2 16.5-62.8 28.5-98.8 35.8 45.4-38.1 79.4-74.6 74-122.9-4.8-43.2-38.5-70.3-70.3-89.9 8.2 19 6.8 44.9-3.7 65.4-17.7 34.6-50.4 56.5-74 85.5-22.9 28.1-41.3 64.9-28.5 103 14.8-10.4 29.2-22.9 45.4-30.7-18 20.3-33.1 43.7-41.3 70.3 32.2-12.7 61.2-33.1 87-57 28.7 13.9 61.4 22.8 96.1 24.3 62 2.7 114.7-27.4 125.7-72.9 1.9-8.4 1.3-15.6-11.6-10.9zm-97.1-137.9c13.7 17.5 35.8 33.1 35.8 62 0 35.8-28 62.8-59.3 78.4 11.6-47-11.4-80.9-29.5-110-14.7-23.7-27.4-48-26.6-77 1.1 20.1 7.2 38.3 19.6 53.6v-7c0-26.4 13.2-49 33.1-64.4-6.4 17.2-5.3 39.4 3.2 56.6 9 18.2 24.1 33.1 23.7 17.8z"/>
+                <path d="M128.2 396.9c7.6 20.9 23.2 36.9 44.6 44.9-26.4-1.1-49-13.2-61.7-33.9 5.7.7 11.4-.7 17.1-11zm246.3 35.8c-12.7-1.1-25.9 2.5-38.6 3.7-57 5.7-114 11.4-171 13.2-33.1 1.1-67.9-.7-99.1-12.2 46.9 25.4 104 22.8 153.8 18.2 53.1-4.8 107-11.4 158.2-20.9-1.1-.7-2.2-1.3-3.3-2zM451.8 464c-70.3 22.8-147.2 33.1-222 36.9-63.5 2.7-128.5.7-189.6-19.6 57 28.5 122.9 29.5 186.2 27.4 75.8-2.7 151-14.7 222.9-38.6 1.1-.7 2.2-2 2.5-6.1z"/>
+              </g>
+              <text x="200" y="195" font-family="'Outfit', sans-serif" font-weight="700" font-size="20" fill="#ffffff" text-anchor="middle">JAVA FULL STACK</text>
+            </svg>
+            <span class="course-badge">Industry Choice</span>
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Java Full Stack Developer</h3>
+            <p class="course-description">Master backend scalability with Java Spring Boot, Hibernate, microservices architectures, and Frontend Web technologies.</p>
+            <div class="course-meta">
+              <span class="course-duration"><i class="fa-regular fa-clock"></i> 24 Weeks</span>
+              <span class="course-rating"><i class="fa-solid fa-star"></i> 4.8 (980)</span>
+            </div>
+            <div class="course-footer">
+              <span class="course-price">$399 <span class="price-original">$799</span></span>
+              <button class="btn btn-primary btn-sm btn-enroll" data-course="Java Full Stack">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 3: Data Science -->
+        <div class="course-card glass-card">
+          <div class="course-image-wrap">
+            <svg class="course-svg" viewBox="0 0 400 220" width="100%" height="100%">
+              <defs>
+                <linearGradient id="grad-data" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00f2fe" />
+                  <stop offset="100%" stop-color="#4facfe" />
+                </linearGradient>
+              </defs>
+              <rect width="100%" height="100%" fill="#0a0c16"/>
+              <circle cx="200" cy="110" r="70" fill="url(#grad-data)" opacity="0.15"/>
+              <g transform="translate(155, 45) scale(1.1)" fill="url(#grad-data)">
+                <rect x="10" y="50" width="10" height="30" rx="2" fill="#00f2fe"/>
+                <rect x="35" y="20" width="10" height="60" rx="2" fill="#00f2fe"/>
+                <rect x="60" y="40" width="10" height="40" rx="2" fill="#00f2fe"/>
+                <rect x="85" y="5" width="10" height="75" rx="2" fill="#00f2fe"/>
+                <path d="M15 65 l 25 -30 l 25 20 l 25 -45" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="15" cy="65" r="5" fill="#ffffff"/>
+                <circle cx="40" cy="35" r="5" fill="#ffffff"/>
+                <circle cx="65" cy="55" r="5" fill="#ffffff"/>
+                <circle cx="90" cy="10" r="5" fill="#ffffff"/>
+              </g>
+              <text x="200" y="195" font-family="'Outfit', sans-serif" font-weight="700" font-size="20" fill="#ffffff" text-anchor="middle">DATA SCIENCE</text>
+            </svg>
+            <span class="course-badge">Trending</span>
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Data Science & Machine Learning</h3>
+            <p class="course-description">Master Python, Pandas, Machine Learning models, Deep Learning, SQL, and predictive data analysis tools.</p>
+            <div class="course-meta">
+              <span class="course-duration"><i class="fa-regular fa-clock"></i> 26 Weeks</span>
+              <span class="course-rating"><i class="fa-solid fa-star"></i> 4.9 (1.4K)</span>
+            </div>
+            <div class="course-footer">
+              <span class="course-price">$449 <span class="price-original">$899</span></span>
+              <button class="btn btn-primary btn-sm btn-enroll" data-course="Data Science">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 4: DevOps -->
+        <div class="course-card glass-card">
+          <div class="course-image-wrap">
+            <svg class="course-svg" viewBox="0 0 400 220" width="100%" height="100%">
+              <defs>
+                <linearGradient id="grad-devops" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f32754" />
+                  <stop offset="100%" stop-color="#4e3cfc" />
+                </linearGradient>
+              </defs>
+              <rect width="100%" height="100%" fill="#0a0c16"/>
+              <circle cx="200" cy="110" r="70" fill="url(#grad-devops)" opacity="0.15"/>
+              <path d="M140 100c-15-15-40-15-55 0s-15 40 0 55s40 15 55 0l60-60c15-15 40-15 55 0s15 40 0 55s-40 15-55 0z" fill="none" stroke="url(#grad-devops)" stroke-width="8" stroke-linecap="round" transform="translate(45, 10)"/>
+              <g transform="translate(185, 95)" fill="#ffffff">
+                <circle cx="15" cy="15" r="10" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+                <path d="M11 11l8 8m0-8l-8 8" stroke="#ffffff" stroke-width="2"/>
+              </g>
+              <text x="200" y="195" font-family="'Outfit', sans-serif" font-weight="700" font-size="20" fill="#ffffff" text-anchor="middle">DEVOPS ENGINEER</text>
+            </svg>
+            <span class="course-badge">High Salary</span>
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">DevOps Masterclass</h3>
+            <p class="course-description">Master cloud automation, CI/CD pipelines (Jenkins), containerization (Docker, Kubernetes), Git, and Terraform infrastructure as code.</p>
+            <div class="course-meta">
+              <span class="course-duration"><i class="fa-regular fa-clock"></i> 16 Weeks</span>
+              <span class="course-rating"><i class="fa-solid fa-star"></i> 4.8 (850)</span>
+            </div>
+            <div class="course-footer">
+              <span class="course-price">$299 <span class="price-original">$599</span></span>
+              <button class="btn btn-primary btn-sm btn-enroll" data-course="DevOps">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 5: AWS Cloud -->
+        <div class="course-card glass-card">
+          <div class="course-image-wrap">
+            <svg class="course-svg" viewBox="0 0 400 220" width="100%" height="100%">
+              <defs>
+                <linearGradient id="grad-aws" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ff9900" />
+                  <stop offset="100%" stop-color="#232f3e" />
+                </linearGradient>
+              </defs>
+              <rect width="100%" height="100%" fill="#0a0c16"/>
+              <circle cx="200" cy="110" r="70" fill="url(#grad-aws)" opacity="0.15"/>
+              <g transform="translate(155, 30) scale(1.1)" fill="#ff9900">
+                <path d="M78 40a25 25 0 0 0 -22.5 15a4 4 0 0 1 -7 0a25 25 0 0 0 -45 10a15 15 0 0 0 15 15h58a15 15 0 0 0 15 -15a15 15 0 0 0 -13.5 -15z" fill="#ffffff" opacity="0.15"/>
+                <path d="M70 65c-15.5 0-26.6-8-26.6-21S54.5 23 70 23s26.6 8 26.6 21-11.1 21-26.6 21zm-1.8-32.3c-9.5 0-14.5 5.5-14.5 11.5s5 11.5 14.5 11.5 14.5-5.5 14.5-11.5-5-11.5-14.5-11.5z" fill="#ffffff"/>
+                <path d="M12 70c8 6.5 19 10 30.5 10 24.5 0 41.5-14.5 41.5-35.5 0-1.5-.1-3-.3-4.5h-9c.2 1.5.3 3 .3 4.5 0 16-12 26.5-32.8 26.5-10.5 0-19.5-3-26.2-8.5L12 70z" fill="#ff9900"/>
+                <path d="M12 65l-8-5 13-16 8 5-13 16z" fill="#ff9900"/>
+              </g>
+              <text x="200" y="195" font-family="'Outfit', sans-serif" font-weight="700" font-size="20" fill="#ffffff" text-anchor="middle">AWS CLOUD</text>
+            </svg>
+            <span class="course-badge">Hot Certification</span>
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">AWS Solutions Architect</h3>
+            <p class="course-description">Master AWS EC2, S3, RDS, Lambda serverless, cloud migration, security IAM, and deployment best practices.</p>
+            <div class="course-meta">
+              <span class="course-duration"><i class="fa-regular fa-clock"></i> 14 Weeks</span>
+              <span class="course-rating"><i class="fa-solid fa-star"></i> 4.7 (720)</span>
+            </div>
+            <div class="course-footer">
+              <span class="course-price">$249 <span class="price-original">$499</span></span>
+              <button class="btn btn-primary btn-sm btn-enroll" data-course="AWS Cloud">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 6: Power BI -->
+        <div class="course-card glass-card">
+          <div class="course-image-wrap">
+            <svg class="course-svg" viewBox="0 0 400 220" width="100%" height="100%">
+              <defs>
+                <linearGradient id="grad-pbi" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f2c811" />
+                  <stop offset="100%" stop-color="#e29e00" />
+                </linearGradient>
+              </defs>
+              <rect width="100%" height="100%" fill="#0a0c16"/>
+              <circle cx="200" cy="110" r="70" fill="url(#grad-pbi)" opacity="0.15"/>
+              <g transform="translate(160, 45) scale(1.1)" fill="#f2c811">
+                <rect x="10" y="45" width="16" height="35" rx="3" fill="#e29e00"/>
+                <rect x="32" y="20" width="16" height="60" rx="3" fill="#f2c811"/>
+                <rect x="54" y="0" width="16" height="80" rx="3" fill="#ffeb3b"/>
+              </g>
+              <text x="200" y="195" font-family="'Outfit', sans-serif" font-weight="700" font-size="20" fill="#ffffff" text-anchor="middle">POWER BI DEVELOPER</text>
+            </svg>
+            <span class="course-badge">Data Analytics</span>
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Power BI Data Analyst</h3>
+            <p class="course-description">Master DAX, Power Query ETL, data modeling, storytelling, and building interactive executives dashboards.</p>
+            <div class="course-meta">
+              <span class="course-duration"><i class="fa-regular fa-clock"></i> 12 Weeks</span>
+              <span class="course-rating"><i class="fa-solid fa-star"></i> 4.8 (640)</span>
+            </div>
+            <div class="course-footer">
+              <span class="course-price">$199 <span class="price-original">$399</span></span>
+              <button class="btn btn-primary btn-sm btn-enroll" data-course="Power BI">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 7: SQL -->
+        <div class="course-card glass-card">
+          <div class="course-image-wrap">
+            <svg class="course-svg" viewBox="0 0 400 220" width="100%" height="100%">
+              <defs>
+                <linearGradient id="grad-sql" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00758f" />
+                  <stop offset="100%" stop-color="#f29111" />
+                </linearGradient>
+              </defs>
+              <rect width="100%" height="100%" fill="#0a0c16"/>
+              <circle cx="200" cy="110" r="70" fill="url(#grad-sql)" opacity="0.15"/>
+              <g transform="translate(160, 45) scale(1.1)" fill="#00758f">
+                <ellipse cx="40" cy="20" rx="30" ry="12" fill="none" stroke="#00758f" stroke-width="4"/>
+                <path d="M10 20v15c0 6.6 13.4 12 30 12s30-5.4 30-12V20" fill="none" stroke="#00758f" stroke-width="4"/>
+                <path d="M10 35v15c0 6.6 13.4 12 30 12s30-5.4 30-12V35" fill="none" stroke="#00758f" stroke-width="4"/>
+                <text x="40" y="42" font-family="'Outfit', sans-serif" font-weight="800" font-size="12" fill="#ffffff" text-anchor="middle">SQL</text>
+              </g>
+              <text x="200" y="195" font-family="'Outfit', sans-serif" font-weight="700" font-size="20" fill="#ffffff" text-anchor="middle">SQL MASTERCLASS</text>
+            </svg>
+            <span class="course-badge">Foundational</span>
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">SQL & Database Design</h3>
+            <p class="course-description">Master complex queries, indexing, joins, subqueries, store procedures, triggers, and performance tuning.</p>
+            <div class="course-meta">
+              <span class="course-duration"><i class="fa-regular fa-clock"></i> 10 Weeks</span>
+              <span class="course-rating"><i class="fa-solid fa-star"></i> 4.9 (1.1K)</span>
+            </div>
+            <div class="course-footer">
+              <span class="course-price">$149 <span class="price-original">$299</span></span>
+              <button class="btn btn-primary btn-sm btn-enroll" data-course="SQL">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 8: Python Programming -->
+        <div class="course-card glass-card">
+          <div class="course-image-wrap">
+            <svg class="course-svg" viewBox="0 0 400 220" width="100%" height="100%">
+              <defs>
+                <linearGradient id="grad-python-basic" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#4b8bbe" />
+                  <stop offset="100%" stop-color="#ffd43b" />
+                </linearGradient>
+              </defs>
+              <rect width="100%" height="100%" fill="#0a0c16"/>
+              <circle cx="200" cy="110" r="70" fill="url(#grad-python-basic)" opacity="0.15"/>
+              <g transform="translate(170, 50) scale(1.5)" fill="#4b8bbe">
+                <path d="M12 0c-3 0-5 .6-6 2C4 3.5 4.5 5 4.5 7h9v1h-9c-2 0-4.5 1-5 3.5-.7 2.4.6 4.6 2.4 5.6 1.4.6 3 .7 4.6.7h1.7v-2.6c0-2.3 2-4.5 4.3-4.5h8.4c2 0 3.6-1.5 3.6-3.7V1.7c0-1.4-1-1.7-3.7-1.7H12zm-3 2c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1zm11 13v2.6c0 2.3-2 4.5-4.3 4.5H7.3c-2 0-3.6 1.5-3.6 3.7v8.5c0 1.4 1 1.7 3.7 1.7H17c3 0 5-.6 6-2 1.4-1.5 1-3 1-5h-9v-1h9c2 0 4.5-1 5-3.5.7-2.4-.6-4.6-2.4-5.6-1.4-.6-3-.7-4.6-.7H17v.3zm-1 9c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1z" fill="#ffd43b"/>
+              </g>
+              <text x="200" y="195" font-family="'Outfit', sans-serif" font-weight="700" font-size="20" fill="#ffffff" text-anchor="middle">PYTHON PROGRAMMING</text>
+            </svg>
+            <span class="course-badge">Beginner Friendly</span>
+          </div>
+          <div class="course-body">
+            <h3 class="course-title">Python Programming</h3>
+            <p class="course-description">Master Python fundamentals, OOPs, data structures, algorithms, data structures, and script automation.</p>
+            <div class="course-meta">
+              <span class="course-duration"><i class="fa-regular fa-clock"></i> 8 Weeks</span>
+              <span class="course-rating"><i class="fa-solid fa-star"></i> 4.8 (890)</span>
+            </div>
+            <div class="course-footer">
+              <span class="course-price">$99 <span class="price-original">$199</span></span>
+              <button class="btn btn-primary btn-sm btn-enroll" data-course="Python Programming">Enroll Now</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section id="about-page" class="page-section">
+      <div class="section-title-wrap">
+        <h2 class="section-title">About <span class="text-gradient">SAI TECH SOLUTIONS</span></h2>
+        <p class="section-subtitle">We bridge the gap between academic education and industry expectations.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text glass-card">
+          <h3>Our Mission</h3>
+          <p>At SAI TECH SOLUTIONS, our primary mission is to democratize high-quality, practical technology training. We understand that tech is evolving at an unprecedented pace, and traditional university curricula cannot keep up.</p>
+          <p>We provide comprehensive mentorship-led programs designed by industry software engineers. We focus 100% on real-world development, source code control, automated deployments, and data structures rather than rote memorization.</p>
+          <ul class="about-list">
+            <li><i class="fa-solid fa-circle-check"></i> Live Interactive Training & Doubt Clarification</li>
+            <li><i class="fa-solid fa-circle-check"></i> 1-on-1 Mentorship Session with industry leaders</li>
+            <li><i class="fa-solid fa-circle-check"></i> Lifetime course access and materials</li>
+            <li><i class="fa-solid fa-circle-check"></i> Globally verified course completion credentials</li>
+          </ul>
+        </div>
+        
+        <div class="about-features-container">
+          <div class="about-stat-card glass-card">
+            <h3>Our Core Values</h3>
+            <div class="value-item">
+              <div class="value-number">01</div>
+              <div class="value-info">
+                <h4>Integrity & Excellence</h4>
+                <p>We deliver what we promise, providing high-quality, up-to-date content.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-number">02</div>
+              <div class="value-info">
+                <h4>Student-First Learning</h4>
+                <p>Curriculums optimized to help students learn effectively at their own pace.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-number">03</div>
+              <div class="value-info">
+                <h4>Industry Relevance</h4>
+                <p>We regularly refresh course outlines to match real-time recruiter requirements.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials Inside About/Home -->
+      <div class="section-title-wrap" style="margin-top: 5rem;">
+        <h2 class="section-title">What Our <span class="text-gradient">Students Say</span></h2>
+        <p class="section-subtitle">Read stories of learners who transformed their careers with us.</p>
+      </div>
+
+      <div class="testimonials-container">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card glass-card">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-quote">"The Python Full Stack program was life-changing. The hands-on project portfolio I built got me hired as a junior developer within two months of completion. Outstanding mentorship!"</p>
+          <div class="testimonial-user">
+            <div class="user-avatar-placeholder">AH</div>
+            <div class="user-details">
+              <h4>Aditya Hari</h4>
+              <p>Software Engineer at TechGlobal</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card glass-card">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-quote">"As a non-technical background student, learning Power BI and SQL felt daunting. But the step-by-step guidance, starting from spreadsheets to database schemas, was extremely clear."</p>
+          <div class="testimonial-user">
+            <div class="user-avatar-placeholder">SP</div>
+            <div class="user-details">
+              <h4>Sneha Priya</h4>
+              <p>Business Analyst at DataCorp</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card glass-card">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-quote">"DevOps program was intensive. Managing Docker pipelines and deploying on AWS gave me real confidence. Hiring preparation sessions prepared me perfectly for interviews."</p>
+          <div class="testimonial-user">
+            <div class="user-avatar-placeholder">RK</div>
+            <div class="user-details">
+              <h4>Rahul Kumar</h4>
+              <p>Cloud Engineer at DevSystems</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLACEMENTS PAGE -->
+    <section id="placements-page" class="page-section">
+      <div class="section-title-wrap">
+        <h2 class="section-title">Our Placement <span class="text-gradient">Record</span></h2>
+        <p class="section-subtitle">Join thousands of our alumni working in global tech companies.</p>
+      </div>
+
+      <!-- Placement Stats Section -->
+      <div class="placement-stats-grid">
+        <div class="placement-stat-card glass-card">
+          <h3>450+</h3>
+          <p>Hiring Partners</p>
+        </div>
+        <div class="placement-stat-card glass-card">
+          <h3>10,000+</h3>
+          <p>Careers Transformed</p>
+        </div>
+        <div class="placement-stat-card glass-card">
+          <h3>93%</h3>
+          <p>Average Salary Hike</p>
+        </div>
+        <div class="placement-stat-card glass-card">
+          <h3>12 LPA</h3>
+          <p>Average Package</p>
+        </div>
+      </div>
+
+      <!-- Corporate Partners Grid -->
+      <div class="partners-wrap">
+        <h3>Top Recruiters</h3>
+        <div class="partners-logos">
+          <div class="partner-logo-box"><i class="fa-brands fa-google"></i> Google</div>
+          <div class="partner-logo-box"><i class="fa-brands fa-microsoft"></i> Microsoft</div>
+          <div class="partner-logo-box"><i class="fa-brands fa-amazon"></i> Amazon</div>
+          <div class="partner-logo-box"><i class="fa-brands fa-meta"></i> Meta</div>
+          <div class="partner-logo-box"><i class="fa-brands fa-apple"></i> Apple</div>
+          <div class="partner-logo-box"><i class="fa-brands fa-salesforce"></i> Salesforce</div>
+        </div>
+      </div>
+
+      <!-- Success Stories Section -->
+      <div class="section-title-wrap" style="margin-top: 5rem;">
+        <h2 class="section-title">Success Stories</h2>
+        <p class="section-subtitle">Real people. Real outcomes. Real jobs.</p>
+      </div>
+
+      <div class="stories-grid">
+        <div class="story-card glass-card">
+          <div class="story-profile">
+            <div class="profile-pic">VI</div>
+            <div>
+              <h4>Vikram Iyer</h4>
+              <p>Associate Engineer at Salesforce</p>
+            </div>
+          </div>
+          <p class="story-text">"I joined SAI TECH SOLUTIONS as a fresh graduate with zero projects on my resume. I learned Java Full Stack development, build microservices, and got placed at Salesforce."</p>
+          <span class="story-hike">Hike: +150%</span>
+        </div>
+        
+        <div class="story-card glass-card">
+          <div class="story-profile">
+            <div class="profile-pic">MD</div>
+            <div>
+              <h4>Meera Das</h4>
+              <p>Data Scientist at Deloitte</p>
+            </div>
+          </div>
+          <p class="story-text">"Transitioning from manual testing to Data Science was smooth because of the practical hands-on curriculum. The SQL & Python courses build strong fundamentals."</p>
+          <span class="story-hike">Hike: +80%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section id="contact-page" class="page-section">
+      <div class="section-title-wrap">
+        <h2 class="section-title">Get in <span class="text-gradient">Touch</span></h2>
+        <p class="section-subtitle">Have questions? Reach out to us, and our career counsellors will help you choose the right path.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Contact Information -->
+        <div class="contact-info-wrap glass-card">
+          <h3>Contact Information</h3>
+          <p class="contact-lead-text">Fill out the form and our team will reach out to you within 24 hours.</p>
+          
+          <div class="info-list">
+            <div class="info-item">
+              <i class="fa-solid fa-phone"></i>
+              <div>
+                <h4>Call Us</h4>
+                <p>9640230349</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <i class="fa-solid fa-envelope"></i>
+              <div>
+                <h4>Email Us</h4>
+                <p>psaikiran0408@gmail.com</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <h4>Visit Us</h4>
+                <p>Andhra Pradesh</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links-wrap">
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-wrap glass-card">
+          <h3>Send a Message</h3>
+          <form id="contact-form" class="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contact-name">Full Name</label>
+                <input type="text" id="contact-name" placeholder="John Doe" required>
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Email Address</label>
+                <input type="email" id="contact-email" placeholder="john@example.com" required>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="contact-phone">Phone Number</label>
+              <input type="tel" id="contact-phone" placeholder="+1 (555) 000-0000" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-course-interest">Interested Course</label>
+              <select id="contact-course-interest">
+                <option value="" disabled selected>Select a course</option>
+                <option value="Python Full Stack">Python Full Stack</option>
+                <option value="Java Full Stack">Java Full Stack</option>
+                <option value="Data Science">Data Science</option>
+                <option value="DevOps">DevOps</option>
+                <option value="AWS Cloud">AWS Cloud</option>
+                <option value="Power BI">Power BI</option>
+                <option value="SQL">SQL</option>
+                <option value="Python Programming">Python Programming</option>
+                <option value="General Query">General Inquiry</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" rows="5" placeholder="Tell us about your learning goals..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+          <div id="form-feedback" class="form-feedback-message"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENT DASHBOARD PAGE -->
+    <section id="dashboard-page" class="page-section">
+      <div class="section-title-wrap">
+        <h2 class="section-title">Student <span class="text-gradient">Dashboard</span></h2>
+        <p class="section-subtitle">Your progress, enrolled courses and learning essentials in one place.</p>
+      </div>
+
+      <div class="dashboard-top-grid">
+        <div class="dashboard-card glass-card">
+          <div class="dashboard-welcome">
+            <p class="dashboard-meta">Welcome back,</p>
+            <h3 id="dashboard-user-name">Learner</h3>
+            <p class="dashboard-description">Access your courses, certificates, assignments, and download resources from here.</p>
+          </div>
+        </div>
+        <div class="dashboard-card glass-card dashboard-stats-grid">
+          <div class="dashboard-stat">
+            <span class="stat-number" id="dashboard-course-count">0</span>
+            <span class="stat-label">My Courses</span>
+          </div>
+          <div class="dashboard-stat">
+            <span class="stat-number" id="dashboard-cert-count">0</span>
+            <span class="stat-label">Certificates</span>
+          </div>
+          <div class="dashboard-stat">
+            <span class="stat-number" id="dashboard-assignment-count">0</span>
+            <span class="stat-label">Assignments</span>
+          </div>
+          <div class="dashboard-stat">
+            <span class="stat-number" id="dashboard-download-count">0</span>
+            <span class="stat-label">Downloads</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title-wrap" style="margin-top: 3rem;">
+        <h2 class="section-title">My <span class="text-gradient">Courses</span></h2>
+      </div>
+      <div class="courses-grid" id="dashboard-courses-grid">
+        <div class="empty-state glass-card" id="dashboard-no-courses">
+          <p>No enrolled courses yet. Explore Courses and enroll to see them here.</p>
+          <button class="btn btn-primary" onclick="navigateTo('courses')">Explore Courses</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD PAGE -->
+    <section id="admin-page" class="page-section">
+      <div class="section-title-wrap">
+        <h2 class="section-title">Admin <span class="text-gradient">Panel</span></h2>
+        <p class="section-subtitle">Manage courses, users, enrollments and platform analytics.</p>
+      </div>
+
+      <div class="admin-summary-grid">
+        <div class="admin-stat-card glass-card">
+          <h3 id="admin-stats-users">0</h3>
+          <p>Registered Users</p>
+        </div>
+        <div class="admin-stat-card glass-card">
+          <h3 id="admin-stats-enrollments">0</h3>
+          <p>Total Enrollments</p>
+        </div>
+        <div class="admin-stat-card glass-card">
+          <h3 id="admin-stats-courses">0</h3>
+          <p>Available Courses</p>
+        </div>
+        <div class="admin-stat-card glass-card">
+          <h3 id="admin-stats-messages">0</h3>
+          <p>Contact Messages</p>
+        </div>
+      </div>
+
+      <div class="admin-actions-grid">
+        <div class="glass-card admin-card">
+          <h3>Add New Course</h3>
+          <form id="admin-course-form" class="admin-form">
+            <div class="form-group">
+              <label for="admin-course-title">Course Title</label>
+              <input type="text" id="admin-course-title" placeholder="Course name" required>
+            </div>
+            <div class="form-group">
+              <label for="admin-course-description">Description</label>
+              <textarea id="admin-course-description" rows="4" placeholder="Short course summary" required></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="admin-course-duration">Duration</label>
+                <input type="text" id="admin-course-duration" placeholder="e.g. 16 Weeks" required>
+              </div>
+              <div class="form-group">
+                <label for="admin-course-price">Price</label>
+                <input type="text" id="admin-course-price" placeholder="e.g. $299" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Save Course</button>
+          </form>
+        </div>
+        <div class="glass-card admin-card">
+          <h3>Recent Contact Messages</h3>
+          <div id="admin-messages-list" class="admin-list"></div>
+        </div>
+      </div>
+
+      <div class="section-title-wrap" style="margin-top: 3rem;">
+        <h2 class="section-title">Registered <span class="text-gradient">Users</span></h2>
+      </div>
+      <div class="admin-table-wrap glass-card">
+        <table class="dashboard-table" id="admin-users-table">
+          <thead>
+            <tr>
+              <th>Name</th><th>Email</th><th>Username</th><th>Role</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- LOGIN PAGE -->
+    <section id="login-page" class="page-section">
+      <div class="auth-page-container">
+        <div class="auth-card glass-card">
+          <div class="auth-header">
+            <h2>Welcome Back</h2>
+            <p>Sign in to access your course panel and learning metrics.</p>
+          </div>
+          <form id="login-page-form" class="auth-form">
+            <div class="form-group">
+              <label for="login-user-email">Username or Email</label>
+              <input type="text" id="login-user-email" placeholder="username or name@domain.com" required>
+            </div>
+            <div class="form-group">
+              <label for="login-page-password">Password</label>
+              <input type="password" id="login-page-password" placeholder="••••••••" required>
+            </div>
+            <div class="form-options">
+              <label class="checkbox-wrap">
+                <input type="checkbox" id="login-remember"> Remember Me
+              </label>
+              <a href="#" class="forgot-link" id="login-forgot">Forgot Password?</a>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+            <p class="auth-redirect">Don't have an account? <a href="#register" onclick="navigateTo('register')">Register here</a></p>
+          </form>
+          <div id="login-feedback" class="form-feedback-message"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTER PAGE -->
+    <section id="register-page" class="page-section">
+      <div class="auth-page-container">
+        <div class="auth-card glass-card">
+          <div class="auth-header">
+            <h2>Create Your Account</h2>
+            <p>Join the SAI TECH SOLUTIONS student community and start learning.</p>
+          </div>
+          <form id="register-page-form" class="auth-form">
+            <div class="form-group">
+              <label for="reg-fullname">Full Name</label>
+              <input type="text" id="reg-fullname" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-email">Email Address</label>
+              <input type="email" id="reg-email" placeholder="john@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-phone">Phone Number</label>
+              <input type="tel" id="reg-phone" placeholder="+1 (555) 000-0000" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-username">Username</label>
+              <input type="text" id="reg-username" placeholder="johndoe123" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Password</label>
+              <input type="password" id="reg-password" placeholder="Min. 8 characters" minlength="8" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-confirm-password">Confirm Password</label>
+              <input type="password" id="reg-confirm-password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+            <p class="auth-redirect">Already have an account? <a href="#login" onclick="navigateTo('login')">Login here</a></p>
+          </form>
+          <div id="register-feedback" class="form-feedback-message"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PROFESSIONAL FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#" class="logo footer-logo">
+          <span class="logo-accent">SAI</span> TECH SOLUTIONS
+        </a>
+        <p>Providing cutting-edge software training, cloud computing, and database courses to accelerate your engineering career.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#home" onclick="navigateTo('home')">Home</a></li>
+          <li><a href="#courses" onclick="navigateTo('courses')">Courses</a></li>
+          <li><a href="#about" onclick="navigateTo('about')">About Us</a></li>
+          <li><a href="#placements" onclick="navigateTo('placements')">Placements</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Popular Programs</h4>
+        <ul>
+          <li><a href="#courses" onclick="navigateTo('courses')">Python Full Stack</a></li>
+          <li><a href="#courses" onclick="navigateTo('courses')">Java Full Stack</a></li>
+          <li><a href="#courses" onclick="navigateTo('courses')">Data Science</a></li>
+          <li><a href="#courses" onclick="navigateTo('courses')">DevOps Masterclass</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Stay Updated</h4>
+        <p>Subscribe to our newsletter to receive updates on new batches, curriculum upgrades, and placement drives.</p>
+        <form id="newsletter-form" class="newsletter-form">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="share-container">
+        <button id="share-app-btn" class="btn btn-outline">Share This App</button>
+        <span id="share-link-feedback" class="share-feedback"></span>
+      </div>
+      <p>&copy; 2026 SAI TECH SOLUTIONS. All rights reserved. Built with premium design standards.</p>
+    </div>
+  </footer>
+
+  <!-- ENROLLMENT SUCCESS MODAL -->
+  <div class="modal-overlay" id="enroll-modal">
+    <div class="modal-card glass-card enroll-success-card">
+      <button class="modal-close" id="enroll-close-btn">&times;</button>
+      <div class="success-icon-wrap">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h3>Enrollment Requested!</h3>
+      <p>You have successfully submitted your application for: <br><strong id="enrolled-course-title" class="text-gradient">Course Title</strong></p>
+      <p class="enroll-modal-desc">Our academic advisor will call you within 2-3 business hours to complete the enrollment process, verify batch schedules, and discuss payment terms.</p>
+      <button class="btn btn-primary btn-block" id="enroll-success-confirm">Back to Courses</button>
+    </div>
+  </div>
+
+  <!-- Core Javascript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
